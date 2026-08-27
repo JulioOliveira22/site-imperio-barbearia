@@ -26,8 +26,7 @@ export const barbers: Barber[] = [
   {
     id: "luiz",
     name: "Luiz",
-    // Placeholder — troque pelo número real
-    whatsapp: "5511912817535",
+    whatsapp: "5511945479852",
     instagram: "luizbarbersp",
     calendarLink: ATENDIMENTO_CAL_LINK,
     calLinks: buildServiceCalLinks(ATENDIMENTO_CAL_LINK),
@@ -35,7 +34,6 @@ export const barbers: Barber[] = [
   {
     id: "isaque",
     name: "Isaque",
-    // Placeholder — troque pelo número real
     whatsapp: "5511912817535",
     instagram: "isaque_germano.barber",
     // Por enquanto mesma agenda — troque quando Isaque tiver Cal próprio

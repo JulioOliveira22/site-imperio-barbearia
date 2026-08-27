@@ -1,7 +1,7 @@
-import Image from "next/image";
+// import Image from "next/image";
 import { AmenityIcon } from "@/components/icons/AmenityIcon";
 import { amenities } from "@/data/amenities";
-import { galleryItems } from "@/data/gallery";
+// import { galleryItems } from "@/data/gallery";
 
 export function GallerySection() {
   return (
@@ -16,6 +16,7 @@ export function GallerySection() {
       />
 
       <div className="relative mx-auto w-full max-w-6xl px-5 py-12 md:py-16">
+        {/* Galeria do studio — desativada até o cliente enviar as fotos reais
         <p className="text-xs font-semibold uppercase tracking-premium text-brand-gold/90">
           Studio
         </p>
@@ -66,13 +67,17 @@ export function GallerySection() {
             );
           })}
         </div>
+        */}
 
-        <div className="mt-10 md:mt-12">
+        <div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-premium text-brand-gold/90">
               Comodidades
             </p>
-            <h3 className="mt-2 text-xl font-black uppercase tracking-[0.08em] text-white md:text-2xl">
+            <h3
+              id="galeria-title"
+              className="mt-2 text-xl font-black uppercase tracking-[0.08em] text-white md:text-2xl"
+            >
               Mais do que um corte
             </h3>
           </div>
