@@ -1,11 +1,15 @@
+import { barberGalleryMedia } from "@/data/gallery";
+
 export type StoryMedia = {
   id: string;
   type: "image" | "video";
-  /** Caminho em /public (ex: /portfolio/luiz/corte-01.jpg) */
+  /** Caminho em /public (ex: /gallery/luiz-corte-01.jpg) */
   src: string;
   alt: string;
   /** Só para imagem — tempo em tela (padrão 5s) */
   durationMs?: number;
+  /** Miniatura do destaque quando o item é vídeo */
+  poster?: string;
 };
 
 export type Highlight = {
@@ -15,42 +19,27 @@ export type Highlight = {
   items: StoryMedia[];
 };
 
+function toStoryMedia(items: typeof barberGalleryMedia.luiz): StoryMedia[] {
+  return items.map(({ id, type, src, alt, durationMs, poster }) => ({
+    id,
+    type,
+    src,
+    alt,
+    durationMs,
+    poster,
+  }));
+}
+
 /**
  * Portfólio por barbeiro.
- * Para publicar trabalhos reais: coloque os arquivos em public/portfolio/<barbeiro>/
- * e troque os itens abaixo (type: "video" também funciona, use .mp4).
+ * Mídia real vem de data/gallery.ts (barberGalleryMedia).
  */
 export const portfolios: Record<string, Highlight[]> = {
   luiz: [
     {
       id: "cortes",
       label: "Cortes",
-      items: [
-        {
-          id: "corte-1",
-          type: "image",
-          src: "/portfolio/placeholder-1.svg",
-          alt: "Corte feito pelo Luiz",
-        },
-        {
-          id: "corte-2",
-          type: "image",
-          src: "/portfolio/placeholder-3.svg",
-          alt: "Antes e depois de corte do Luiz",
-        },
-      ],
-    },
-    {
-      id: "barba",
-      label: "Barba",
-      items: [
-        {
-          id: "barba-1",
-          type: "image",
-          src: "/portfolio/placeholder-2.svg",
-          alt: "Barba finalizada pelo Luiz",
-        },
-      ],
+      items: toStoryMedia(barberGalleryMedia.luiz),
     },
   ],
   isaque: [
@@ -86,6 +75,18 @@ export const portfolios: Record<string, Highlight[]> = {
     },
   ],
 };
+
+export function getHighlightCoverSrc(highlight: Highlight): string {
+  const image = highlight.items.find((item) => item.type === "image");
+  if (image) return image.src;
+
+  const videoWithPoster = highlight.items.find(
+    (item) => item.type === "video" && item.poster,
+  );
+  if (videoWithPoster?.poster) return videoWithPoster.poster;
+
+  return "/portfolio/placeholder-1.svg";
+}
 
 export function getPortfolioByBarberId(barberId: string | null | undefined) {
   if (!barberId) return [];

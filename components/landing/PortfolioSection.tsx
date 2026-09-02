@@ -1,7 +1,7 @@
 "use client";
 
 import { getBarberById, getBarberInitials } from "@/data/barbers";
-import { getPortfolioByBarberId } from "@/data/portfolio";
+import { getHighlightCoverSrc, getPortfolioByBarberId } from "@/data/portfolio";
 import Image from "next/image";
 import { useState } from "react";
 import { useBookingSelection } from "./BookingSelectionContext";
@@ -40,7 +40,7 @@ export function PortfolioSection() {
 
       <div className="no-scrollbar -mx-5 mt-5 flex gap-4 overflow-x-auto px-5 pb-1">
         {highlights.map((highlight, index) => {
-          const cover = highlight.items[0];
+          const coverSrc = getHighlightCoverSrc(highlight);
 
           return (
             <button
@@ -54,16 +54,14 @@ export function PortfolioSection() {
               <span className="rounded-full bg-[conic-gradient(from_210deg,#d4af37,#f5e08e,#8a6d1d,#d4af37)] p-[2.5px] transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
                 <span className="block rounded-full bg-black p-[2.5px]">
                   <span className="relative block h-16 w-16 overflow-hidden rounded-full bg-zinc-900">
-                    {cover ? (
-                      <Image
-                        src={cover.type === "video" ? "/portfolio/placeholder-1.svg" : cover.src}
-                        alt={`Destaque ${highlight.label}`}
-                        fill
-                        className="object-cover"
-                        sizes="64px"
-                        unoptimized={cover.src.endsWith(".svg")}
-                      />
-                    ) : null}
+                    <Image
+                      src={coverSrc}
+                      alt={`Destaque ${highlight.label}`}
+                      fill
+                      className="object-cover"
+                      sizes="64px"
+                      unoptimized={coverSrc.endsWith(".svg")}
+                    />
                   </span>
                 </span>
               </span>
