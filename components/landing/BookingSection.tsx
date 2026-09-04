@@ -116,26 +116,38 @@ export function BookingSection() {
 
           <div className="mt-6 rounded-3xl border border-brand-gold/35 bg-gradient-to-b from-base-charcoal to-black p-4 shadow-glow">
             {selectedServices.length > 0 ? (
-              <>
-                <p className="mb-4 text-xs leading-relaxed text-zinc-400">
-                  Tempo dos serviços:{" "}
-                  <span className="text-zinc-200">{summary.durationLabel}</span>
-                  {summary.bookingMinutes !== summary.totalMinutes ? (
-                    <>
-                      {" "}
-                      · reservado no Cal:{" "}
-                      <span className="text-zinc-200">{summary.bookingDurationLabel}</span>{" "}
-                      (arredondado para a duração disponível)
-                    </>
-                  ) : null}
-                  . A lista de serviços vai nas observações do agendamento.
-                </p>
-                <CalEmbed
-                  calLink={selectedCalLink}
-                  notes={bookingNotes}
-                  durationMinutes={summary.bookingMinutes}
-                />
-              </>
+              selectedCalLink ? (
+                <>
+                  <p className="mb-4 text-xs leading-relaxed text-zinc-400">
+                    Tempo dos serviços:{" "}
+                    <span className="text-zinc-200">{summary.durationLabel}</span>
+                    {summary.bookingMinutes !== summary.totalMinutes ? (
+                      <>
+                        {" "}
+                        · reservado no Cal:{" "}
+                        <span className="text-zinc-200">{summary.bookingDurationLabel}</span>{" "}
+                        (arredondado para a duração disponível)
+                      </>
+                    ) : null}
+                    . A lista de serviços vai nas observações do agendamento.
+                  </p>
+                  <CalEmbed
+                    calLink={selectedCalLink}
+                    notes={bookingNotes}
+                    durationMinutes={summary.bookingMinutes}
+                  />
+                </>
+              ) : (
+                <div className="rounded-2xl border border-brand-gold/50 bg-black/50 p-5">
+                  <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand-gold">
+                    Agenda em configuração
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                    A agenda online de {selectedBarber.name} ainda não está disponível.
+                    Fale com ele pelo WhatsApp para marcar o horário.
+                  </p>
+                </div>
+              )
             ) : (
               <div className="rounded-2xl border border-brand-gold/50 bg-black/50 p-5">
                 <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand-gold">

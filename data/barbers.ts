@@ -15,10 +15,10 @@ export type Barber = {
   calLinks?: Partial<Record<string, string>>;
 };
 
-/** Evento Atendimento — agenda temporária até Isaque ter Cal próprio */
-const JULIO_ATENDIMENTO_CAL_LINK =
-  "julio-cesar-antunes-de-oliveira-rmmraz/atendimento";
 const LUIZ_ATENDIMENTO_CAL_LINK = "luizbarbeiro/atendimento";
+// Descomente quando for reativar agenda temporária / do Isaque:
+// const JULIO_ATENDIMENTO_CAL_LINK =
+//   "julio-cesar-antunes-de-oliveira-rmmraz/atendimento";
 
 function buildServiceCalLinks(calendarLink: string) {
   return Object.fromEntries(services.map((service) => [service.id, calendarLink]));
@@ -39,9 +39,12 @@ export const barbers: Barber[] = [
     name: "Isaque",
     whatsapp: "5511912817535",
     instagram: "isaque_germano.barber",
-    // Por enquanto mesma agenda do Júlio — troque quando Isaque tiver Cal próprio
-    calendarLink: JULIO_ATENDIMENTO_CAL_LINK,
-    calLinks: buildServiceCalLinks(JULIO_ATENDIMENTO_CAL_LINK),
+    // Agenda desativada — clientes não caem mais na agenda do Júlio.
+    // Quando o Cal do Isaque estiver pronto, descomente e use o link dele:
+    // calendarLink: JULIO_ATENDIMENTO_CAL_LINK,
+    // calLinks: buildServiceCalLinks(JULIO_ATENDIMENTO_CAL_LINK),
+    // Ex.: calendarLink: "isaquebarbeiro/atendimento",
+    calendarLink: "",
   },
 ];
 

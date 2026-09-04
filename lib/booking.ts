@@ -19,6 +19,11 @@ export function getBarberBookingCalLink(
     return getBarberCalLink(barber, withOwnLink[0].id);
   }
 
+  // Agenda vazia de propósito (ex.: Isaque) — não redirecionar para outra conta
+  if (!barber.calendarLink) {
+    return undefined;
+  }
+
   return barber.calendarLink || fallback;
 }
 
