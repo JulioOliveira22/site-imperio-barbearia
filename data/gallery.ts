@@ -55,3 +55,55 @@ export const barberGalleryMedia: Record<string, BarberGalleryMedia[]> = {
     },
   ],
 };
+
+/** Cortes adultos do Isaque */
+export const isaqueCortesMedia: BarberGalleryMedia[] = [
+  {
+    id: "corte-1",
+    type: "video",
+    src: "/gallery/isaque-corte-1.mp4",
+    alt: "Corte feito pelo Isaque — vídeo 1",
+  },
+  {
+    id: "corte-2",
+    type: "video",
+    src: "/gallery/isaque-corte-2.mp4",
+    alt: "Corte feito pelo Isaque — vídeo 2",
+  },
+  {
+    id: "corte-3",
+    type: "video",
+    src: "/gallery/isaque-corte-3.mp4",
+    alt: "Corte feito pelo Isaque — vídeo 3",
+  },
+];
+
+/** Atendimento kid do Isaque */
+export const isaqueKidsMedia: BarberGalleryMedia[] = [
+  {
+    id: "kid-1",
+    type: "video",
+    src: "/gallery/isaque-corte-kid-1.mp4",
+    alt: "Atendimento kid do Isaque — vídeo 1",
+  },
+  {
+    id: "kid-2",
+    type: "video",
+    src: "/gallery/isaque-corte-kid-2.mp4",
+    alt: "Atendimento kid do Isaque — vídeo 2",
+  },
+  {
+    id: "kid-3",
+    type: "video",
+    src: "/gallery/isaque-corte-kid-3.mp4",
+    alt: "Atendimento kid do Isaque — vídeo 3",
+  },
+  {
+    id: "kid-4",
+    type: "video",
+    src: "/gallery/isaque-corte-kid-4.mp4",
+    alt: "Atendimento kid do Isaque — vídeo 4",
+  },
+];
+
+barberGalleryMedia.isaque = [...isaqueCortesMedia, ...isaqueKidsMedia];

@@ -85,7 +85,9 @@ export function BarbersSection() {
                       src={barber.photo}
                       alt={`Foto de ${barber.name}`}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      className={`object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
+                        barber.id === "isaque" ? "object-[center_20%]" : "object-center"
+                      }`}
                       sizes="(max-width: 768px) 50vw, 320px"
                     />
                   ) : (
